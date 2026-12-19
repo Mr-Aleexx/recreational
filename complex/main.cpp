@@ -125,6 +125,16 @@ int main(int ac, char *av[])
 		std::uniform_real_distribution<> dist(1.0, 100.0);
 		c_vec.push_back(Complex{(float)dist(rng), (float)dist(rng)});
 	}
-	for (auto c : c_vec)
-		std::cout << c << "|" << c.pow(2) << '\n';
+	// for (auto c : c_vec)
+	// 	std::cout << c << "|" << c.pow(2) << '\n';
+	Complex c = {1, 1};
+	for (int i = 0 ; i < 10 ; i++)
+	{
+		c = c.pow(2);
+		c = c.div((Complex)
+		{
+			2, 0
+		});
+		std::cout << c << '\n';
+	}
 }
